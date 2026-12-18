@@ -1,0 +1,8 @@
+{
+  "identifier": "hush-default",
+  "description": "Full access for the local hush-media UI webviews. Remote website webviews are restricted by the navigation filter and local proxy.",
+  "windows": ["main"],
+  "permissions": [
+    "core:default"
+  ]
+}

@@ -1,0 +1,48 @@
+(function () {
+  var fields = {
+    adblock: document.getElementById("adblock"),
+    lockdown: document.getElementById("lockdown"),
+    lowRam: document.getElementById("lowRam"),
+    theme: document.getElementById("theme"),
+    blocklist: document.getElementById("blocklist"),
+    downloadDir: document.getElementById("downloadDir")
+  };
+
+  window.hushInvoke("get_settings").then(function (s) {
+    fields.adblock.checked = !!s.adblock;
+    fields.lockdown.checked = !!s.lockdown;
+    fields.lowRam.checked = !!s.lowRam;
+    fields.theme.value = s.theme || "dark";
+    fields.blocklist.value = s.blocklist || "";
+    fields.downloadDir.value = s.download_dir || "";
+    document.documentElement.dataset.theme = fields.theme.value;
+  }).catch(window.hushFail);
+
+  document.getElementById("save").onclick = function () {
+    var payload = {
+      adblock: fields.adblock.checked,
+      lockdown: fields.lockdown.checked,
+      low_ram: fields.lowRam.checked,
+      theme: fields.theme.value,
+      blocklist: fields.blocklist.value,
+      download_dir: fields.downloadDir.value.trim()
+    };
+    localStorage.setItem("hush-theme", payload.theme);
+    window.hushInvoke("set_settings", { settings: payload })
+      .then(function () { window.hushToast("تم حفظ الإعدادات"); })
+      .catch(window.hushFail);
+  };
+
+  document.getElementById("installTools").onclick = function () {
+    var state = document.getElementById("toolsState");
+    state.textContent = "جارٍ التنزيل… قد يستغرق دقيقة.";
+    window.hushInvoke("ensure_tools")
+      .then(function (t) { state.textContent = "✓ جاهز: yt-dlp + ffmpeg"; window.hushToast("تم تثبيت الأدوات"); })
+      .catch(function (e) { state.textContent = String(e && e.message || e); window.hushFail(e); });
+  };
+
+  window.hushInvoke("tools_status").then(function (t) {
+    document.getElementById("toolsState").textContent =
+      t.yt_dlp && t.ffmpeg ? "✓ yt-dlp و ffmpeg مثبّتان" : "يُطلب التثبيت عند أول تنزيل فيديو";
+  }).catch(function () {});
+})();

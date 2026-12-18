@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="css/app.css">
+<title>الحاويات</title>
+</head>
+<body>
+<aside class="sidebar">
+  <div class="section-title">
+    <span>الحاويات</span>
+    <button class="icon-btn small add" id="addContainer" title="حاوية جديدة">+</button>
+  </div>
+  <div id="containers"></div>
+
+  <div class="divider"></div>
+  <div class="section-title"><span>وصول سريع</span></div>
+  <button class="site-item instagram" data-site="instagram"><span class="site-icon">◎</span><span>Instagram</span></button>
+  <button class="site-item youtube" data-site="youtube"><span class="site-icon">▶</span><span>YouTube</span></button>
+  <button class="site-item tiktok" data-site="tiktok"><span class="site-icon">♪</span><span>TikTok</span></button>
+  <button class="site-item facebook" data-site="facebook"><span class="site-icon">f</span><span>Facebook</span></button>
+  <button class="site-item github" data-site="github"><span class="site-icon">⌘</span><span>GitHub</span></button>
+
+  <div class="sidebar-footer">
+    <b>hush-media</b> — متصفح خفيف وخاص.<br>
+    حساباتك معزولة تماماً داخل كل حاوية.
+  </div>
+</aside>
+
+<div class="modal-back" id="modalBack">
+  <div class="modal">
+    <h3>حاوية جديدة</h3>
+    <label for="newName">الاسم</label>
+    <input id="newName" maxlength="24" placeholder="مثال: العمل" dir="rtl">
+    <label>اللون</label>
+    <div class="colors" id="colors"></div>
+    <label for="newSite">البداية</label>
+    <select id="newSite">
+      <option value="home">الصفحة الرئيسية</option>
+      <option value="instagram">Instagram</option>
+      <option value="youtube">YouTube</option>
+      <option value="tiktok">TikTok</option>
+      <option value="facebook">Facebook</option>
+      <option value="github">GitHub</option>
+    </select>
+    <div class="actions">
+      <button class="btn ghost" id="cancel">إلغاء</button>
+      <button class="btn primary" id="create">إنشاء</button>
+    </div>
+  </div>
+</div>
+
+<script src="js/bridge.js"></script>
+<script src="js/side.js"></script>
+</body>
+</html>

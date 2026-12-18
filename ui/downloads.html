@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="css/app.css">
+<title>التنزيلات</title>
+</head>
+<body>
+<section class="panel">
+  <div class="panel-head">
+    <div><h2>التنزيلات</h2><p>تنزيلات المتصفح والفيديو في مكان واحد</p></div>
+    <div style="display:flex;gap:6px">
+      <button class="btn ghost" id="openFolder">مجلد التنزيلات</button>
+      <button class="btn ghost" id="clear">تفريغ القائمة</button>
+    </div>
+  </div>
+  <div class="panel-body">
+    <div class="row" style="border:1px solid var(--border);border-radius:var(--radius);padding:16px;margin-bottom:18px;background:var(--bg-2)">
+      <div class="label" style="flex:1">
+        <strong>تنزيل فيديو (yt-dlp)</strong>
+        <small>الصق رابط YouTube ثم اختر الجودة. يعمل ffmpeg تلقائياً لدمج الصوت والصورة.</small>
+      </div>
+    </div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px">
+      <input id="videoUrl" dir="ltr" placeholder="https://www.youtube.com/watch?v=..." style="flex:1;min-width:240px;border:1px solid var(--border);border-radius:9px;background:var(--bg-2);padding:9px 10px;outline:0">
+      <select id="quality" style="width:auto;min-width:110px">
+        <option value="best">الأفضل</option>
+        <option value="1080">1080p</option>
+        <option value="720">720p</option>
+        <option value="audio">صوت MP3</option>
+      </select>
+      <button class="btn primary" id="getVideo">تنزيل</button>
+    </div>
+    <p class="hint" id="toolsHint" style="margin-top:0">جارٍ التحقق من الأدوات…</p>
+    <div style="height:1px;background:var(--border);margin:20px 0"></div>
+    <div id="downloads"></div>
+  </div>
+</section>
+<script src="js/bridge.js"></script>
+<script src="js/downloads.js"></script>
+</body>
+</html>

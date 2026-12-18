@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="css/app.css">
+<title>الإعدادات</title>
+</head>
+<body>
+<section class="panel">
+  <div class="panel-head">
+    <div><h2>الإعدادات</h2><p>خفّف الاستهلاك، تحكّم بالحظر، وثبّت الأدوات</p></div>
+    <button class="btn primary" id="save">حفظ</button>
+  </div>
+  <div class="panel-body">
+    <div class="row">
+      <div class="label"><strong>حظر الإعلانات والمتعقبين</strong><small>يمنع نطاقات الإعلانات المعروفة على مستوى الشبكة قبل تحميل الصفحة.</small></div>
+      <label class="switch"><input type="checkbox" id="adblock"><span class="track"></span></label>
+    </div>
+    <div class="row">
+      <div class="label"><strong>وضع الحظر الصارم</strong><small>يسمح فقط بـ Instagram و YouTube و TikTok و Facebook و GitHub وملحقاتها الضرورية.</small></div>
+      <label class="switch"><input type="checkbox" id="lockdown"><span class="track"></span></label>
+    </div>
+    <div class="row">
+      <div class="label"><strong>أقل استهلاك للرام</strong><small>يغلق الحاوية غير النشطة ويحرر ذاكرتها مع الحفاظ على جلسة الدخول.</small></div>
+      <label class="switch"><input type="checkbox" id="lowRam"><span class="track"></span></label>
+    </div>
+    <div class="row">
+      <div class="label"><strong>المظهر</strong><small>التصميم مستوحى من GNOME / Adwaita.</small></div>
+      <select id="theme" style="width:auto;min-width:140px">
+        <option value="dark">داكن</option>
+        <option value="light">فاتح</option>
+      </select>
+    </div>
+    <div class="row" style="display:block">
+      <div class="label" style="margin-bottom:8px"><strong>مجلد التنزيلات</strong><small>اتركه فارغاً لاستخدام مجلد التطبيق الافتراضي.</small></div>
+      <input id="downloadDir" dir="ltr" placeholder="C:\Users\...\Downloads" style="width:100%;border:1px solid var(--border);border-radius:9px;background:var(--bg-2);padding:9px 10px;outline:0">
+    </div>
+    <div class="row" style="display:block">
+      <div class="label" style="margin-bottom:8px"><strong>قائمة الحظر المخصصة</strong><small>نطاق واحد في كل سطر، مثال: ads.example.com</small></div>
+      <textarea id="blocklist" dir="ltr" spellcheck="false"></textarea>
+    </div>
+    <div class="row">
+      <div class="label"><strong>yt-dlp و ffmpeg</strong><small id="toolsState">جارٍ التحقق…</small></div>
+      <button class="btn" id="installTools">تثبيت / تحديث الأدوات</button>
+    </div>
+    <p class="hint">تُنزَّل الأدوات من مصادرها الرسمية عند الطلب أول مرة فقط. عند تعذّر التنزيل ثبّت ffmpeg يدوياً وأضفه إلى PATH.</p>
+  </div>
+</section>
+<script src="js/bridge.js"></script>
+<script src="js/settings.js"></script>
+</body>
+</html>

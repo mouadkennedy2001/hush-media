@@ -1,0 +1,24 @@
+[package]
+name = "hush-media"
+version = "0.1.0"
+description = "Lightweight social-only browser with isolated account containers, ad blocking and yt-dlp integration"
+authors = ["mouadkennedy2001"]
+edition = "2021"
+repository = "https://github.com/mouadkennedy2001/hush-media"
+license = "MIT"
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = ["unstable", "devtools"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+tokio = { version = "1", features = ["net", "io-util", "rt-multi-thread", "sync", "time", "macros", "process", "fs"] }
+url = "2"
+reqwest = { version = "0.12", default-features = false, features = ["rustls-tls", "stream"] }
+futures-util = "0.3"
+
+[features]
+default = []
+custom-protocol = ["tauri/custom-protocol"]

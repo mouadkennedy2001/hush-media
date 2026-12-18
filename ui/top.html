@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="css/app.css">
+<title>hush-media</title>
+</head>
+<body>
+<div class="headerbar">
+  <div class="brand">
+    <div class="brand-mark">h</div>
+    <div class="brand-name">hush<span>-media</span></div>
+  </div>
+
+  <div class="nav-group">
+    <button class="icon-btn" id="back" title="رجوع" style="transform:scaleX(-1)"><span id="backIcon"></span></button>
+    <button class="icon-btn" id="fwd" title="تقدم"><span id="fwdIcon"></span></button>
+    <button class="icon-btn" id="reload" title="إعادة تحميل"><span id="reloadIcon"></span></button>
+    <button class="icon-btn" id="home" title="الصفحة الرئيسية">⌂</button>
+  </div>
+
+  <div class="urlbar" id="urlbox">
+    <span id="lockIcon"></span>
+    <input id="url" dir="ltr" spellcheck="false" placeholder="instagram.com / youtube.com / tiktok.com / facebook.com / github.com" autocomplete="off">
+  </div>
+
+  <button class="chip" id="containerChip" title="الحاوية النشطة">
+    <span class="dot" id="chipDot"></span><span class="label" id="chipLabel">شخصي</span>
+  </button>
+
+  <div class="nav-group">
+    <button class="icon-btn" id="downloads" title="التنزيلات">↓</button>
+    <button class="icon-btn" id="settings" title="الإعدادات">⚙</button>
+  </div>
+
+  <div class="window-controls">
+    <button class="icon-btn" id="min" title="تصغير">─</button>
+    <button class="icon-btn" id="max" title="تكبير">□</button>
+    <button class="icon-btn close" id="close" title="إغلاق">×</button>
+  </div>
+</div>
+
+<script src="js/bridge.js"></script>
+<script src="js/top.js"></script>
+</body>
+</html>
