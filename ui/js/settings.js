@@ -7,6 +7,7 @@
     blocklist: document.getElementById("blocklist"),
     downloadDir: document.getElementById("downloadDir")
   };
+  var toolsState = document.getElementById("toolsState");
 
   window.hushInvoke("get_settings").then(function (s) {
     fields.adblock.checked = !!s.adblock;
@@ -34,15 +35,24 @@
   };
 
   document.getElementById("installTools").onclick = function () {
-    var state = document.getElementById("toolsState");
-    state.textContent = "جارٍ التنزيل… قد يستغرق دقيقة.";
+    toolsState.textContent = "جارٍ التنزيل… قد يستغرق دقيقة.";
     window.hushInvoke("ensure_tools")
-      .then(function (t) { state.textContent = "✓ جاهز: yt-dlp + ffmpeg"; window.hushToast("تم تثبيت الأدوات"); })
-      .catch(function (e) { state.textContent = String(e && e.message || e); window.hushFail(e); });
+      .then(function () {
+        toolsState.textContent = "جاهز: yt-dlp و ffmpeg";
+        toolsState.classList.add("ok");
+        window.hushToast("تم تثبيت الأدوات");
+      })
+      .catch(function (e) {
+        toolsState.textContent = String((e && e.message) || e);
+        toolsState.classList.add("warn");
+        window.hushFail(e);
+      });
   };
 
   window.hushInvoke("tools_status").then(function (t) {
-    document.getElementById("toolsState").textContent =
-      t.yt_dlp && t.ffmpeg ? "✓ yt-dlp و ffmpeg مثبّتان" : "يُطلب التثبيت عند أول تنزيل فيديو";
+    toolsState.textContent = t.yt_dlp && t.ffmpeg
+      ? "yt-dlp و ffmpeg مثبّتان"
+      : "يُطلب التثبيت عند أول تنزيل فيديو";
+    toolsState.classList.add(t.yt_dlp && t.ffmpeg ? "ok" : "warn");
   }).catch(function () {});
 })();

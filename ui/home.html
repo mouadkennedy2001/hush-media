@@ -10,45 +10,45 @@
 <main class="home">
   <div class="home-inner">
     <section class="hero">
-      <div class="logo">h</div>
+      <div class="logo" aria-hidden="true">h</div>
       <h1>خمس منصات، بلا تشتت</h1>
-      <p>متصفح خفيف يفتح فقط المواقع التي تختارها، مع حاويات تفصل بين حساباتك.</p>
-      <div class="badge"><span class="dot"></span><span id="activeBadge">الحاوية: شخصي</span></div>
+      <p>متصفح خفيف يفتح فقط المواقع التي تختارها، مع حاوية مستقلة لكل حساب.</p>
+      <div class="badge"><span class="dot" aria-hidden="true"></span><span id="activeBadge">الحاوية: شخصي</span></div>
     </section>
 
     <div class="grid">
-      <button class="card instagram" data-site="instagram">
-        <div class="top"><span class="mark">◎</span><h3>Instagram</h3></div>
-        <p>الخلاصة، القصص والرسائل — جلسة منفصلة لكل حساب.</p>
-        <span class="go">افتح ←</span>
+      <button type="button" class="card instagram" data-site="instagram">
+        <span class="mark" data-icon="instagram" aria-hidden="true"></span>
+        <span class="card-text"><strong>Instagram</strong><span class="desc">الخلاصة والقصص والرسائل في جلسة منفصلة.</span></span>
+        <span class="go">افتح <span class="go-arrow" aria-hidden="true">←</span></span>
       </button>
-      <button class="card youtube" data-site="youtube">
-        <div class="top"><span class="mark">▶</span><h3>YouTube</h3></div>
-        <p>شاهد بلا إعلانات، ونزّل أي فيديو بجودة تختارها بضغطة واحدة.</p>
-        <span class="go">افتح ←</span>
+      <button type="button" class="card youtube" data-site="youtube">
+        <span class="mark" data-icon="youtube" aria-hidden="true"></span>
+        <span class="card-text"><strong>YouTube</strong><span class="desc">شاهد بلا إعلانات، ونزّل الفيديو بالجودة التي تختارها.</span></span>
+        <span class="go">افتح <span class="go-arrow" aria-hidden="true">←</span></span>
       </button>
-      <button class="card tiktok" data-site="tiktok">
-        <div class="top"><span class="mark">♪</span><h3>TikTok</h3></div>
-        <p>تصفح خفيف وسريع مع حظر المتعقبين في الخلفية.</p>
-        <span class="go">افتح ←</span>
+      <button type="button" class="card tiktok" data-site="tiktok">
+        <span class="mark" data-icon="tiktok" aria-hidden="true"></span>
+        <span class="card-text"><strong>TikTok</strong><span class="desc">تصفح خفيف مع حظر المتعقبين في الخلفية.</span></span>
+        <span class="go">افتح <span class="go-arrow" aria-hidden="true">←</span></span>
       </button>
-      <button class="card facebook" data-site="facebook">
-        <div class="top"><span class="mark">f</span><h3>Facebook</h3></div>
-        <p>حسابك الشخصي وحساب العمل، كل واحد في حاوية مستقلة.</p>
-        <span class="go">افتح ←</span>
+      <button type="button" class="card facebook" data-site="facebook">
+        <span class="mark" data-icon="facebook" aria-hidden="true"></span>
+        <span class="card-text"><strong>Facebook</strong><span class="desc">حسابك الشخصي وحساب العمل، لكل واحد حاويته.</span></span>
+        <span class="go">افتح <span class="go-arrow" aria-hidden="true">←</span></span>
       </button>
-      <button class="card github" data-site="github">
-        <div class="top"><span class="mark">⌘</span><h3>GitHub</h3></div>
-        <p>المستودعات والـ pull requests بجلسة تسجيل دخول منفصلة.</p>
-        <span class="go">افتح ←</span>
+      <button type="button" class="card github" data-site="github">
+        <span class="mark" data-icon="github" aria-hidden="true"></span>
+        <span class="card-text"><h3>GitHub</h3><p>المستودعات وطلبات السحب بجلسة تسجيل دخول منفصلة.</p></span>
+        <span class="go">افتح <span class="go-arrow" aria-hidden="true">←</span></span>
       </button>
     </div>
 
-    <div class="tips">
-      <span class="tip">✦ حظر إعلانات ومتعقبين</span>
-      <span class="tip">✦ عزل جلسات تام</span>
-      <span class="tip">✦ yt-dlp + ffmpeg مدمجان</span>
-      <span class="tip">✦ استهلاك رام منخفض</span>
+    <div class="tips" aria-label="ما يميز التطبيق">
+      <span class="tip"><i class="tip-dot" aria-hidden="true"></i>حظر الإعلانات والمتعقبين</span>
+      <span class="tip"><i class="tip-dot" aria-hidden="true"></i>عزل تام للجلسات</span>
+      <span class="tip"><i class="tip-dot" aria-hidden="true"></i>yt-dlp و ffmpeg عند الطلب</span>
+      <span class="tip"><i class="tip-dot" aria-hidden="true"></i>استهلاك رام منخفض</span>
     </div>
   </div>
 </main>

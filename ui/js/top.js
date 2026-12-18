@@ -1,8 +1,6 @@
 (function () {
-  document.getElementById("backIcon").innerHTML = window.hushSVG.back;
-  document.getElementById("fwdIcon").innerHTML = window.hushSVG.forward;
-  document.getElementById("reloadIcon").innerHTML = window.hushSVG.reload;
-  document.getElementById("lockIcon").innerHTML = window.hushSVG.lock;
+  // Set lock icon once at start
+  document.getElementById("lockIcon").innerHTML = window.hushIcon("lock");
 
   var input = document.getElementById("url");
   var chipLabel = document.getElementById("chipLabel");
@@ -16,7 +14,6 @@
     } catch (e) { return url; }
   }
 
-  // Called from Rust after page loads.
   window.hushSetUrl = function (url) {
     if (!url || url.indexOf("hush://") === 0) {
       input.value = "";
@@ -32,7 +29,7 @@
     if (color) chipDot.style.background = color;
   };
 
-  window.hushSetSize = function () { /* headerbar adapts with flex */ };
+  window.hushSetSize = function () {};
 
   function run(cmd, args) {
     window.hushInvoke(cmd, args).catch(window.hushFail);
@@ -47,7 +44,6 @@
   document.getElementById("min").onclick = function () { run("window_minimize"); };
   document.getElementById("max").onclick = function () { run("window_maximize"); };
   document.getElementById("close").onclick = function () { run("window_close"); };
-  chipLabel.parentNode.onclick = function () { run("toggle_panel", { which: "downloads-panel" }); };
 
   input.addEventListener("keydown", function (e) {
     if (e.key === "Enter") {

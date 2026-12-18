@@ -10,33 +10,33 @@
 <aside class="sidebar">
   <div class="section-title">
     <span>الحاويات</span>
-    <button class="icon-btn small add" id="addContainer" title="حاوية جديدة">+</button>
+    <button type="button" class="icon-btn small add" id="addContainer" title="حاوية جديدة" aria-label="حاوية جديدة"><span data-icon="plus"></span></button>
   </div>
   <div id="containers"></div>
 
   <div class="divider"></div>
   <div class="section-title"><span>وصول سريع</span></div>
-  <button class="site-item instagram" data-site="instagram"><span class="site-icon">◎</span><span>Instagram</span></button>
-  <button class="site-item youtube" data-site="youtube"><span class="site-icon">▶</span><span>YouTube</span></button>
-  <button class="site-item tiktok" data-site="tiktok"><span class="site-icon">♪</span><span>TikTok</span></button>
-  <button class="site-item facebook" data-site="facebook"><span class="site-icon">f</span><span>Facebook</span></button>
-  <button class="site-item github" data-site="github"><span class="site-icon">⌘</span><span>GitHub</span></button>
+  <button type="button" class="site-item instagram" data-site="instagram"><span class="site-icon" data-icon="instagram" aria-hidden="true"></span><span>Instagram</span></button>
+  <button type="button" class="site-item youtube" data-site="youtube"><span class="site-icon" data-icon="youtube" aria-hidden="true"></span><span>YouTube</span></button>
+  <button type="button" class="site-item tiktok" data-site="tiktok"><span class="site-icon" data-icon="tiktok" aria-hidden="true"></span><span>TikTok</span></button>
+  <button type="button" class="site-item facebook" data-site="facebook"><span class="site-icon" data-icon="facebook" aria-hidden="true"></span><span>Facebook</span></button>
+  <button type="button" class="site-item github" data-site="github"><span class="site-icon" data-icon="github" aria-hidden="true"></span><span>GitHub</span></button>
 
   <div class="sidebar-footer">
-    <b>hush-media</b> — متصفح خفيف وخاص.<br>
+    <strong>hush-media</strong> — متصفح خفيف وخاص.<br>
     حساباتك معزولة تماماً داخل كل حاوية.
   </div>
 </aside>
 
 <div class="modal-back" id="modalBack">
-  <div class="modal">
-    <h3>حاوية جديدة</h3>
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <h3 id="modalTitle">حاوية جديدة</h3>
     <label for="newName">الاسم</label>
-    <input id="newName" maxlength="24" placeholder="مثال: العمل" dir="rtl">
+    <input id="newName" class="field" maxlength="24" placeholder="مثال: العمل" dir="rtl">
     <label>اللون</label>
     <div class="colors" id="colors"></div>
     <label for="newSite">البداية</label>
-    <select id="newSite">
+    <select id="newSite" class="field">
       <option value="home">الصفحة الرئيسية</option>
       <option value="instagram">Instagram</option>
       <option value="youtube">YouTube</option>
@@ -45,8 +45,8 @@
       <option value="github">GitHub</option>
     </select>
     <div class="actions">
-      <button class="btn ghost" id="cancel">إلغاء</button>
-      <button class="btn primary" id="create">إنشاء</button>
+      <button type="button" class="btn ghost" id="cancel">إلغاء</button>
+      <button type="button" class="btn primary" id="create">إنشاء</button>
     </div>
   </div>
 </div>

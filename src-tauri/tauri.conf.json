@@ -27,7 +27,7 @@
       "icons/icon.png"
     ],
     "copyright": "Copyright © 2026 hush-media",
-    "category": "Network",
+    "category": "Application",
     "shortDescription": "Lightweight social-only browser",
     "longDescription": "A lightweight Tauri browser restricted to Instagram, YouTube, TikTok, Facebook and GitHub with isolated account containers, a local ad/tracker filter and yt-dlp + ffmpeg integration.",
     "linux": {

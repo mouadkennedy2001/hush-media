@@ -1,73 +1,112 @@
 # hush-media
 
-متصفح سطح مكتب **خفيف وخاص** يعمل فقط على خمس منصات: Instagram، YouTube، TikTok، Facebook و GitHub.
-مبني بـ **Tauri 2 + Rust**، بواجهة مستوحاة من **GNOME / Adwaita**، ويستخدم محرك النظام (WebView2 على ويندوز، WebKitGTK على لينكس) بدلاً من حزم Chromium كاملة — لذلك استهلاك الرام أقل بكثير من Electron.
+[![build](https://github.com/mouadkennedy2001/hush-media/actions/workflows/build.yml/badge.svg)](https://github.com/mouadkennedy2001/hush-media/actions/workflows/build.yml)
+[![release](https://img.shields.io/github/v/release/mouadkennedy2001/hush-media)](https://github.com/mouadkennedy2001/hush-media/releases)
+[![downloads](https://img.shields.io/github/downloads/mouadkennedy2001/hush-media/total)](https://github.com/mouadkennedy2001/hush-media/releases)
+[![license](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+[![rust](https://img.shields.io/badge/Rust-1.77%2B-orange.svg?logo=rust)](https://www.rust-lang.org/)
+[![tauri](https://img.shields.io/badge/Tauri-2-24c8db.svg?logo=tauri)](https://tauri.app/)
+[![platforms](https://img.shields.io/badge/platforms-Windows%20%7C%20Linux-lightgrey.svg)](https://github.com/mouadkennedy2001/hush-media/releases)
 
-[English summary below](#english)
+متصفح سطح مكتب خفيف وخاص، يفتح خمس منصات فقط: Instagram و YouTube و TikTok و Facebook و GitHub.
+مبني بـ **Tauri 2 + Rust**، ويستخدم محرك النظام (WebView2 على ويندوز، WebKitGTK على لينكس) بدلاً من تضمين Chromium. الواجهة بلا إطار عمل JavaScript، وتصميمها مأخوذ من Adwaita مع وضعين فاتح وداكن.
 
-## المميزات
+[English below](#english)
 
-| الميزة | كيف تعمل |
+## لقطات
+
+| الصفحة الرئيسية | التنزيلات |
 |---|---|
-| **خمس منصات فقط** | فلتر تنقل + بروكسي محلي يمنع أي نطاق آخر (قابل للتعطيل من الإعدادات). |
-| **حاويات حسابات** | كل حاوية لها مجلد بيانات مستقل (`data_directory`)، أي كوكيز و localStorage و IndexedDB منفصلة تماماً — مثل حاويات Firefox / بروفايلات Brave. |
-| **مانع إعلانات** | بروكسي `CONNECT` محلي يحجب نطاقات الإعلانات والمتعقبين قبل تحميل أي مورد، مع قائمة مخصصة قابلة للتحرير وتنظيف إضافي للـ DOM. |
-| **yt-dlp + ffmpeg** | تنزيل تلقائي للأدوات من مصادرها الرسمية عند الطلب، ودعم جودات 1080p/720p/صوت MP3 مع شريط تقدم. |
-| **خفيف** | لا يوجد إطار عمل JS، لا Electron، لا Chromium مُضمَّن. خيار «أقل استهلاك للرام» يغلق حاوية غير النشطة ويحرر ذاكرتها. |
-| **تصميم GNOME** | هيدر بار، شريط جانبي، بطاقات، مفاتيح تبديل، وألوان Adwaita مع وضع فاتح/داكن. |
+| ![الصفحة الرئيسية](docs/assets/home.png) | ![التنزيلات](docs/assets/downloads.png) |
 
-## البناء والتشغيل
+![الإعدادات](docs/assets/settings.png)
 
-### المتطلبات
-- Rust 1.77+ و Node.js (اختياري — لا توجد حزم npm مطلوبة)
-- ويندوز: [WebView2 Runtime](https://developer.microsoft.com/microsoft-edge/webview2/)
-- لينكس: `webkit2gtk-4.1`, `gtk3`, `libayatana-appindicator3`
+## ما يميزه
 
-```bash
-cargo install tauri-cli --version '^2' --locked
+- **خمس منصات فقط:** فلتر تنقّل وبروكسي محلي يمنع بقية النطاقات، مع إمكانية تخفيف القيد من الإعدادات.
+- **حاويات حسابات مستقلة:** لكل حاوية مجلد بيانات خاص بها (كوكيز و `localStorage` و `IndexedDB` منفصلة)، مثل حاويات Firefox.
+- **حظر الإعلانات والمتعقبين:** بروكسي `CONNECT` محلي يحجب النطاقات المعروفة قبل تحميل أي مورد، مع قائمة مخصصة وتنظيف إضافي للـ DOM.
+- **تنزيل الفيديو:** yt-dlp و ffmpeg يُحمّلان من مصادرهما الرسمية عند أول طلب، مع اختيار 1080p أو 720p أو MP3 وشريط تقدم.
+- **استهلاك منخفض:** لا Electron ولا Chromium مُضمَّن، وخيار «أقل استهلاك للرام» يغلق الحاوية غير النشطة لتحرير ذاكرتها.
+- **واجهة Adwaita:** هيدر بار وشريط جانبي وبطاقات ومفاتيح تبديل وأيقونات SVG، بلا مكتبات واجهة.
 
-# تطوير
-cargo tauri dev
+## التثبيت
 
-# بناء نسخة الإصدار ( MSI / NSIS على ويندوز، deb / AppImage على لينكس )
-cargo tauri build
+### ويندوز
+
+```powershell
+powershell -ExecutionPolicy Bypass -File scripts/install.ps1
 ```
 
-### تثبيت جاهز
-- ويندوز: `powershell -ExecutionPolicy Bypass -File scripts/install.ps1`
-- لينكس: `bash scripts/install.sh`
+أو نزّل ملف MSI/NSIS من [صفحة الإصدارات](https://github.com/mouadkennedy2001/hush-media/releases). المثبّت يبني من المصدر، ويثبّت WebView2 إن لزم، ويضيف اختصاراً لقائمة التطبيقات.
 
-المثبّت يبني من المصدر، يثبّت WebView2 إن لزم، ويضيف اختصاراً لقائمة التطبيقات.
+### لينكس
+
+```bash
+bash scripts/install.sh
+```
+
+يتطلب `webkit2gtk-4.1` و `gtk3` و `libayatana-appindicator3`. المثبّت يبني التطبيق ويضيف ملف `.desktop`.
+
+### من المصدر
+
+```bash
+# المتطلبات: Rust 1.77+، و Tauri CLI 2
+cargo install tauri-cli --version '^2' --locked
+
+cargo tauri dev        # تطوير
+cargo tauri build      # MSI / NSIS على ويندوز، deb / AppImage على لينكس
+```
+
+Node.js غير مطلوب؛ الواجهة ملفات HTML/CSS/JS ثابتة في `ui/`.
 
 ## الاستخدام
-1. ابدأ التطبيق → ستظهر صفحة البداية.
+
+1. شغّل التطبيق، وستظهر الصفحة الرئيسية.
 2. اختر منصة من الشريط الجانبي أو اكتب عنواناً في شريط العنوان.
-3. أضف حاوية جديدة (`+`) لتسجيل الدخول بحساب آخر — كل حاوية معزولة تماماً.
-4. افتح «التنزيلات» لتنزيل فيديو، أو «الإعدادات» لضبط الحظر والأدوات.
+3. أضف حاوية (`+`) لتسجيل الدخول بحساب مختلف؛ الجلسات معزولة تماماً.
+4. افتح «التنزيلات» لتنزيل فيديو، أو «الإعدادات» لضبط الحظر والمظهر والأدوات.
+
+## الإعدادات
+
+| الخيار | الأثر |
+|---|---|
+| حظر الإعلانات والمتعقبين | قائمة نطاقات تُحجب على مستوى البروكسي. |
+| وضع الحظر الصارم | السماح للمنصات الخمس وملحقاتها الضرورية فقط. |
+| أقل استهلاك للرام | إغلاق webview للحاوية غير النشطة مع بقاء جلسة الدخول. |
+| قائمة الحظر المخصصة | نطاق واحد في كل سطر؛ يُطبّق قبل القواعد المدمجة. |
+| مجلد التنزيلات | فارغاً = مجلد بيانات التطبيق الافتراضي. |
 
 ## بنية المشروع
 
-```
+```text
 src-tauri/src/
-  main.rs        إعداد النافذة، الويبفيوهات، الأوامر، التخطيط
-  filter.rs      قوائم السماح/الحظر للنطاقات
+  main.rs        النافذة، الويبفيوهات، الأوامر، التخطيط
+  filter.rs      قوائم السماح والحظر للنطاقات
   proxy.rs       بروكسي HTTP/CONNECT محلي
-  containers.rs  حفظ وإدارة الحاويات
-  downloader.rs  yt-dlp / ffmpeg والتنزيلات
-  state.rs       حالة التطبيق وإعداداته
-ui/              واجهة HTML/CSS/JS خفيفة بلا إطار عمل
+  containers.rs  حفظ الحاويات وإدارتها
+  downloader.rs  yt-dlp / ffmpeg وقائمة التنزيلات
+  state.rs       حالة التطبيق والإعدادات
+ui/              واجهة HTML/CSS/JS خفيفة
+ui/js/bridge.js  جسر Tauri وأيقونات SVG المشتركة
 scripts/         مثبّتا ويندوز ولينكس
 ```
 
-## ملاحظات مهمة
-- هذه ليست نواة متصفح من الصفر؛ إنها واجهة متصفح فوق محرك النظام. المواقع المعقدة قد تعتمد على إصدار WebView2/WebKitGTK المثبّت.
-- حظر الإعلانات يعتمد على النطاقات (مثل قائمة hosts في uBlock)، وليس على فلترة عناصر متقدمة لكل موقع.
-- على لينكس، X11 يعطي أفضل محاذاة للواجهة؛ على Wayland قد تختلف محاذاة اللوحات الداخلية حسب مدير النوافذ.
+## الخصوصية
+
+التنقّل يمر عبر بروكسي محلي على `127.0.0.1`؛ لا يوجد خادم خارجي للتطبيق ولا تتبّع لاستخدامك. الأدوات الخارجية (yt-dlp و ffmpeg) تُنزَّل من مصادرها الرسمية فقط عند طلبها، والفيديو يُنزَّل مباشرة من المصدر.
+
+## ملاحظات
+
+- هذا ليس متصفحاً مبنياً من الصفر؛ هو واجهة فوق محرك النظام، لذا تعتمد بعض المواقع على إصدار WebView2/WebKitGTK المثبّت.
+- حظر الإعلانات قائم على النطاقات، لا على فلترة عناصر متقدمة لكل موقع.
+- على لينكس، X11 يعطي أفضل محاذاة للوحة الداخلية؛ على Wayland قد تختلف قليلاً حسب مدير النوافذ.
 - جودة الفيديو تعتمد على ما يوفره yt-dlp والموقع.
 
 ## English
 
-A lightweight Tauri 2 desktop browser limited to Instagram, YouTube, TikTok, Facebook and GitHub. It uses the system webview (WebView2 / WebKitGTK) instead of bundling Chromium, so RAM usage stays low. It includes isolated account containers (separate webview data directories), a local HTTP/CONNECT ad and tracker blocker, yt-dlp + ffmpeg integration, and a GNOME/Adwaita-styled UI. Windows and Linux are supported; install scripts are in `scripts/`.
+A lightweight Tauri 2 desktop browser restricted to Instagram, YouTube, TikTok, Facebook and GitHub. It uses the system webview instead of bundling Chromium, with isolated account containers, a local ad/tracker proxy, yt-dlp + ffmpeg downloads, and an Adwaita-styled UI. Windows and Linux are supported.
 
 ## الترخيص
+
 MIT — انظر [LICENSE](LICENSE).

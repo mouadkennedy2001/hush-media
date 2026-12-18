@@ -9,35 +9,35 @@
 <body>
 <div class="headerbar">
   <div class="brand">
-    <div class="brand-mark">h</div>
+    <div class="brand-mark" aria-hidden="true">h</div>
     <div class="brand-name">hush<span>-media</span></div>
   </div>
 
   <div class="nav-group">
-    <button class="icon-btn" id="back" title="رجوع" style="transform:scaleX(-1)"><span id="backIcon"></span></button>
-    <button class="icon-btn" id="fwd" title="تقدم"><span id="fwdIcon"></span></button>
-    <button class="icon-btn" id="reload" title="إعادة تحميل"><span id="reloadIcon"></span></button>
-    <button class="icon-btn" id="home" title="الصفحة الرئيسية">⌂</button>
+    <button type="button" class="icon-btn flip" id="back" title="رجوع" aria-label="رجوع"><span data-icon="back"></span></button>
+    <button type="button" class="icon-btn" id="fwd" title="تقدم" aria-label="تقدم"><span data-icon="forward"></span></button>
+    <button type="button" class="icon-btn" id="reload" title="إعادة تحميل" aria-label="إعادة تحميل"><span data-icon="reload"></span></button>
+    <button type="button" class="icon-btn" id="home" title="الصفحة الرئيسية" aria-label="الصفحة الرئيسية"><span data-icon="home"></span></button>
   </div>
 
   <div class="urlbar" id="urlbox">
-    <span id="lockIcon"></span>
-    <input id="url" dir="ltr" spellcheck="false" placeholder="instagram.com / youtube.com / tiktok.com / facebook.com / github.com" autocomplete="off">
+    <span id="lockIcon" aria-hidden="true"></span>
+    <input id="url" dir="ltr" spellcheck="false" placeholder="instagram.com / youtube.com / tiktok.com / facebook.com / github.com" autocomplete="off" aria-label="شريط العنوان">
   </div>
 
-  <button class="chip" id="containerChip" title="الحاوية النشطة">
-    <span class="dot" id="chipDot"></span><span class="label" id="chipLabel">شخصي</span>
-  </button>
+  <div class="chip" id="containerChip" title="الحاوية النشطة">
+    <span class="dot" id="chipDot" aria-hidden="true"></span><span class="label" id="chipLabel">شخصي</span>
+  </div>
 
   <div class="nav-group">
-    <button class="icon-btn" id="downloads" title="التنزيلات">↓</button>
-    <button class="icon-btn" id="settings" title="الإعدادات">⚙</button>
+    <button type="button" class="icon-btn" id="downloads" title="التنزيلات" aria-label="التنزيلات"><span data-icon="download"></span></button>
+    <button type="button" class="icon-btn" id="settings" title="الإعدادات" aria-label="الإعدادات"><span data-icon="settings"></span></button>
   </div>
 
   <div class="window-controls">
-    <button class="icon-btn" id="min" title="تصغير">─</button>
-    <button class="icon-btn" id="max" title="تكبير">□</button>
-    <button class="icon-btn close" id="close" title="إغلاق">×</button>
+    <button type="button" class="icon-btn" id="min" title="تصغير" aria-label="تصغير"><span data-icon="minimize"></span></button>
+    <button type="button" class="icon-btn" id="max" title="تكبير" aria-label="تكبير"><span data-icon="maximize"></span></button>
+    <button type="button" class="icon-btn close" id="close" title="إغلاق" aria-label="إغلاق"><span data-icon="close"></span></button>
   </div>
 </div>
 

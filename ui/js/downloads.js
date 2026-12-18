@@ -4,7 +4,8 @@
 
   window.hushRenderDownloads = function (items) {
     if (!items || !items.length) {
-      box.innerHTML = '<div class="empty"><div class="big">⇩</div>لا توجد تنزيلات بعد</div>';
+      box.innerHTML = '<div class="empty"><span class="empty-icon">' + window.hushIcon("download") +
+        '</span>لا توجد تنزيلات بعد</div>';
       return;
     }
     box.innerHTML = "";
@@ -13,9 +14,11 @@
       el.className = "dl-item";
       var pct = Math.max(0, Math.min(100, Number(d.progress) || 0));
       el.innerHTML =
-        '<div class="glyph">' + (d.kind === "video" ? "▶" : "↓") + '</div>' +
+        '<span class="glyph">' + window.hushIcon(d.kind === "video" ? "play" : "file") + '</span>' +
         '<div class="info"><strong></strong><small></small><div class="bar"><i></i></div></div>';
-      el.querySelector("strong").textContent = d.name || d.url;
+      var name = el.querySelector("strong");
+      name.textContent = d.name || d.url;
+      name.title = d.name || d.url;
       el.querySelector("small").textContent = Math.round(pct) + "% — " + (d.status || "");
       el.querySelector(".bar i").style.width = pct + "%";
       box.appendChild(el);
@@ -27,9 +30,10 @@
   }
 
   window.hushInvoke("tools_status").then(function (t) {
+    hint.classList.add(t.yt_dlp && t.ffmpeg ? "ok" : "warn");
     hint.textContent = t.yt_dlp && t.ffmpeg
-      ? "✓ yt-dlp و ffmpeg جاهزان."
-      : (t.yt_dlp ? "✓ yt-dlp جاهز — ffmpeg غير موجود." : "الأدوات غير مثبّتة. ثبّتها من الإعدادات.");
+      ? "yt-dlp و ffmpeg جاهزان."
+      : (t.yt_dlp ? "yt-dlp جاهز — ffmpeg غير موجود." : "الأدوات غير مثبّتة. ثبّتها من الإعدادات.");
   }).catch(function () { hint.textContent = "تعذّر التحقق من الأدوات."; });
 
   document.getElementById("getVideo").onclick = function () {
