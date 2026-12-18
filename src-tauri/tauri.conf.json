@@ -30,8 +30,10 @@
     "category": "Network",
     "shortDescription": "Lightweight social-only browser",
     "longDescription": "A lightweight Tauri browser restricted to Instagram, YouTube, TikTok, Facebook and GitHub with isolated account containers, a local ad/tracker filter and yt-dlp + ffmpeg integration.",
-    "deb": {
-      "depends": ["webkit2gtk-4.1", "libgtk-3-0"]
+    "linux": {
+      "deb": {
+        "depends": ["webkit2gtk-4.1", "libgtk-3-0"]
+      }
     }
   }
 }

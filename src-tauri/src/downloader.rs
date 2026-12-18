@@ -145,7 +145,7 @@ pub async fn tools_status(state: State<'_, AppState>) -> Result<ToolStatus, Stri
 pub async fn ensure_tools(app: AppHandle, state: State<'_, AppState>) -> Result<ToolStatus, String> {
     let dir = state.tools_dir();
     std::fs::create_dir_all(&dir).map_err(|e| e.to_string())?;
-    let (y, f) = binary_names();
+    let (y, _f) = binary_names();
     let mut status = detect_tools(&state).await;
     let mut notes: Vec<String> = Vec::new();
 
@@ -248,7 +248,7 @@ pub fn refresh_ui_blocking(app: &AppHandle) {
     let state = app.state::<AppState>();
     if let Ok(items) = state.downloads.try_lock() {
         push_downloads(app, &items);
-    }
+    };
 }
 
 async fn run_ytdlp(
@@ -359,8 +359,9 @@ pub async fn download_video(
     refresh_ui(&app).await;
 
     let app2 = app.clone();
+    let job_id = id.clone();
     tokio::spawn(async move {
-        run_ytdlp(app2, url, quality, id.clone(), out_dir, tools).await;
+        run_ytdlp(app2, url, quality, job_id, out_dir, tools).await;
     });
 
     Ok(id)

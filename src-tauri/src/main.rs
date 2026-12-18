@@ -224,6 +224,7 @@ async fn create_content(app: &AppHandle, container: &Container) -> Result<Webvie
             let app = app.clone();
             move |_, event| match event {
                 DownloadEvent::Requested { url, destination } => {
+                    let url = url.to_string();
                     let state = app.state::<AppState>();
                     let dir = match state.settings.try_read() {
                         Ok(s) if !s.download_dir.trim().is_empty() => PathBuf::from(&s.download_dir),
@@ -256,7 +257,7 @@ async fn create_content(app: &AppHandle, container: &Container) -> Result<Webvie
                 DownloadEvent::Finished { url, path, success } => {
                     let state = app.state::<AppState>();
                     if let Ok(mut items) = state.downloads.try_lock() {
-                        if let Some(item) = items.iter_mut().rev().find(|d| d.url == url) {
+                        if let Some(item) = items.iter_mut().rev().find(|d| d.url == url.as_str()) {
                             item.status = if success { "اكتمل" } else { "فشل" }.into();
                             item.path = path.map(|p| p.to_string_lossy().into_owned());
                         }
@@ -348,7 +349,7 @@ async fn navigate(url: String, app: AppHandle, state: State<'_, AppState>) -> Re
 #[tauri::command]
 async fn go_home(app: AppHandle, state: State<'_, AppState>) -> Result<(), String> {
     let id = state.active.lock().await.clone();
-    containers::remember_url(id.clone(), "hush://home".into(), state).await?;
+    containers::remember_url(id.clone(), "hush://home".into(), state.clone()).await?;
     switch_container(id, app, state).await?;
     Ok(())
 }

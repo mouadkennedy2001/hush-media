@@ -1,8 +1,7 @@
-use std::collections::{HashMap, HashSet};
+use std::collections::HashSet;
 use std::path::PathBuf;
 
 use serde::{Deserialize, Serialize};
-use tauri::{Webview, Wry};
 use tokio::sync::{Mutex, RwLock};
 use url::Url;
 
@@ -72,8 +71,6 @@ pub struct AppState {
     pub proxy_url: RwLock<Url>,
     pub containers: Mutex<Vec<Container>>,
     pub active: Mutex<String>,
-    /// One content webview per container (only one is visible at a time).
-    pub webviews: Mutex<HashMap<String, Webview<Wry>>>,
     pub downloads: Mutex<Vec<DownloadItem>>,
     pub tools: Mutex<ToolStatus>,
     /// Labels of side panels currently shown over the content area.
@@ -90,7 +87,6 @@ impl AppState {
             proxy_url: RwLock::new(Url::parse("http://127.0.0.1:1").unwrap()),
             containers: Mutex::new(Vec::new()),
             active: Mutex::new(String::new()),
-            webviews: Mutex::new(HashMap::new()),
             downloads: Mutex::new(Vec::new()),
             tools: Mutex::new(ToolStatus::default()),
             panels: Mutex::new(HashSet::new()),
